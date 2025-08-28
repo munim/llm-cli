@@ -1,0 +1,39 @@
+{
+  "successful_completion": {
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "To merge PDF files starting with 'ab_', you can use Python with PyPDF2:\n\n```python\nimport os\nfrom PyPDF2 import PdfMerger\n\n# Create merger object\nmerger = PdfMerger()\n\n# Find all PDF files starting with 'ab_'\nfor filename in os.listdir('.'):\n    if filename.startswith('ab_') and filename.endswith('.pdf'):\n        merger.append(filename)\n\n# Write merged PDF\nwith open('merged_ab_files.pdf', 'wb') as output_file:\n    merger.write(output_file)\n\nprint('PDFs merged successfully!')\n```"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 15,
+      "completion_tokens": 120,
+      "total_tokens": 135
+    },
+    "model": "gpt-4"
+  },
+  "rate_limit_error": {
+    "error": {
+      "code": "rate_limit_exceeded",
+      "message": "You have exceeded your API rate limit. Please try again later.",
+      "type": "rate_limit_error"
+    }
+  },
+  "authentication_error": {
+    "error": {
+      "code": "authentication_failed",
+      "message": "Invalid or expired authentication token.",
+      "type": "authentication_error"
+    }
+  },
+  "token_response": {
+    "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.sample_jwt_token_payload",
+    "expires_at": 1703980800,
+    "refresh_token": "refresh_token_sample"
+  }
+}
